@@ -1,0 +1,60 @@
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="card-title mb-0"><i class="fas fa-plus-circle"></i> Agregar Nuevo País</h3>
+                </div>
+                <div class="card-body">
+                    
+                    <form action="/api/crear" method="POST">
+                        
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Nombre Oficial</label>
+                            <input type="text" class="form-control" id="nombre" name="nombre" required minlength="3" maxlength="90" placeholder="Ej: Argentina">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="capital" class="form-label">Capital</label>
+                            <input type="text" class="form-control" id="capital" name="capital" placeholder="Ej: Buenos Aires">
+                            <div class="form-text">Si hay más de una, sepáralas con comas.</div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="population" class="form-label">Población</label>
+                                <input type="number" class="form-control" id="population" name="population" required min="0">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="area" class="form-label">Área (km²)</label>
+                                <input type="number" class="form-control" id="area" name="area" required min="0">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="gini" class="form-label">Índice Gini (Opcional)</label>
+                                <input type="number" class="form-control" id="gini" name="gini" step="0.1" min="0" max="100">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="borders" class="form-label">Fronteras (Códigos)</label>
+                                <input type="text" class="form-control" id="borders" name="borders" placeholder="Ej: BRA, URY, CHL">
+                                <div class="form-text">Códigos de 3 letras mayúsculas separados por coma.</div>
+                            </div>
+                        </div>
+                        
+                        <input type="hidden" name="creador" value="Rocio Carrizo">
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="/api/partials/dashboard" class="btn btn-secondary me-md-2">Cancelar</a>
+                            <button type="submit" class="btn btn-success">Guardar País</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

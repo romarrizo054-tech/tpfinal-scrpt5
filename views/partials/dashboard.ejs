@@ -1,0 +1,184 @@
+<% 
+    let totalPoblacion = 0;
+    let totalArea = 0;
+    let sumaGini = 0;
+    let countGini = 0;
+    
+    // Validamos que paises exista
+    if (paises && paises.length > 0) {
+        paises.forEach(item => { 
+            // Usamos los nombres de TU modelo: habitantes y area
+            totalPoblacion += (item.habitantes || 0);
+            totalArea += (item.area || 0);
+            if (item.gini) {
+                sumaGini += item.gini;
+                countGini++;
+            }
+        });
+    }
+    let promedioGini = countGini > 0 ? (sumaGini / countGini).toFixed(2) : '-';
+%>
+
+<div class="container-fluid py-4 px-4">
+    
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-0 text-dark fw-bold">Dashboard de Gestión</h1>
+            <p class="text-muted small">Administración de Países Hispanohablantes</p>
+        </div>
+        <div>
+            <a href="/api/cargar-paises" class="btn btn-warning shadow-sm me-2 text-white">
+                <i class="fas fa-sync-alt"></i> Recargar API
+            </a>
+            <a href="/api/agregar" class="btn btn-primary shadow-sm">
+                <i class="fas fa-plus"></i> Nuevo País
+            </a>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-xl-4 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100 py-2 border-start border-4 border-primary">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs fw-bold text-primary text-uppercase mb-1">Población Total</div>
+                            <div class="h5 mb-0 fw-bold text-gray-800"><%= totalPoblacion.toLocaleString('es-AR') %></div>
+                        </div>
+                        <div class="col-auto"><i class="fas fa-users fa-2x text-gray-300"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100 py-2 border-start border-4 border-success">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs fw-bold text-success text-uppercase mb-1">Área Total (km²)</div>
+                            <div class="h5 mb-0 fw-bold text-gray-800"><%= totalArea.toLocaleString('es-AR') %></div>
+                        </div>
+                        <div class="col-auto"><i class="fas fa-globe-americas fa-2x text-gray-300"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100 py-2 border-start border-4 border-info">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs fw-bold text-info text-uppercase mb-1">Promedio Gini</div>
+                            <div class="h5 mb-0 fw-bold text-gray-800"><%= promedioGini %> %</div>
+                        </div>
+                        <div class="col-auto"><i class="fas fa-chart-line fa-2x text-gray-300"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow mb-4 border-0">
+        <div class="card-header py-3 bg-white">
+            <h6 class="m-0 font-weight-bold text-primary">Listado de Países</h6>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">País</th>
+                            <th>Capital</th>
+                            <th>Fronteras</th>
+                            <th class="text-end">Habitantes</th>
+                            <th class="text-center">Gini</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (paises && paises.length > 0) { %>
+                            <% paises.forEach(item => { %>
+                                <tr>
+                                    <td class="ps-4">
+                                        <div class="d-flex align-items-center">
+                                            <div class="rounded-circle bg-light d-flex justify-content-center align-items-center me-3 border" style="width: 40px; height: 40px; font-weight: bold; color: #555;">
+                                                <%= (item.pais && item.pais.length > 0) ? item.pais.charAt(0) : '?' %>
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold text-dark"><%= item.pais ? item.pais : 'Sin Nombre' %></div>
+                                                <div class="small text-muted"><%= item.nombreOficial %></div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="ps-4">
+    <div class="d-flex align-items-center">
+        <div class="rounded-circle bg-light d-flex justify-content-center align-items-center me-3 border" style="width: 40px; height: 40px; font-weight: bold; color: #555;">
+            <%= (item.pais && item.pais.length > 0) ? item.pais.charAt(0) : '?' %>
+        </div>
+        <div>
+            <div class="fw-bold text-dark"><%= item.pais ? item.pais : 'Sin Nombre' %></div>
+            
+            <div class="small text-muted"><%= item.nombreOficial %></div>
+
+            <div class="small text-primary" style="font-size: 0.85em;">
+                <i class="fas fa-user-edit"></i> <%= item.creador %>
+            </div>
+        </div>
+    </div>
+</td>
+                                    <td>
+                                        <% if (item.capital && item.capital.length > 0) { %>
+                                            <%= item.capital[0] %>
+                                        <% } else { %>
+                                            <span class="text-muted fst-italic">N/A</span>
+                                        <% } %>
+                                    </td>
+                                    
+                                    <td>
+                                        <% if (item.paisesVecinos && item.paisesVecinos.length > 0) { %>
+                                            <% item.paisesVecinos.slice(0, 3).forEach(vecino => { %>
+                                                <span class="badge bg-secondary"><%= vecino %></span>
+                                            <% }) %>
+                                            <% if (item.paisesVecinos.length > 3) { %>
+                                                <small class="text-muted">+<%= item.paisesVecinos.length - 3 %></small>
+                                            <% } %>
+                                        <% } else { %>
+                                            <span class="text-muted">-</span>
+                                        <% } %>
+                                    </td>
+
+                                    <td class="text-end fw-bold text-secondary">
+                                        <%= (item.habitantes !== undefined) ? item.habitantes.toLocaleString('es-AR') : '0' %>
+                                    </td>
+                                    
+                                    <td class="text-center">
+                                        <% if (item.gini) { %>
+                                            <span class="badge <%= item.gini > 50 ? 'bg-danger' : 'bg-success' %>">
+                                                <%= typeof item.gini === 'number' ? item.gini.toFixed(1) : item.gini %>
+                                            </span>
+                                        <% } else { %>
+                                            <span class="text-muted">-</span>
+                                        <% } %>
+                                    </td>
+                                    
+                                    <td class="text-center">
+                                        <div class="btn-group">
+                                            <a href="/api/partials/editar/<%= item._id %>" class="btn btn-sm btn-outline-primary border-0"><i class="fas fa-pen"></i></a>
+                                            <form action="/api/eliminar/<%= item._id %>?_method=DELETE" method="POST" class="d-inline" onsubmit="return confirm('¿Borrar país?');">
+                                                <button type="submit" class="btn btn-sm btn-outline-danger border-0"><i class="fas fa-trash-alt"></i></button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        <% } else { %>
+                            <tr><td colspan="6" class="text-center py-5">No hay datos. Haz clic en "Recargar API".</td></tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

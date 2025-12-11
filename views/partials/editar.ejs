@@ -1,0 +1,65 @@
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-info">
+                <div class="card-header bg-info text-white">
+                    <h3 class="card-title mb-0"><i class="fas fa-edit"></i> Editar País</h3>
+                </div>
+                <div class="card-body">
+                    
+                    <form action="/api/actualizar/<%= pais._id %>?_method=PUT" method="POST">
+                        
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Nombre Oficial</label>
+                            <input type="text" class="form-control" id="nombre" name="nombre" 
+                                   value="<%= pais.nombre %>" required minlength="3" maxlength="90">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="capital" class="form-label">Capital</label>
+                            <input type="text" class="form-control" id="capital" name="capital" 
+                                   value="<%= pais.capital ? pais.capital.join(', ') : '' %>">
+                            <div class="form-text">Si hay más de una, sepáralas con comas.</div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="population" class="form-label">Población</label>
+                                <input type="number" class="form-control" id="population" name="population" 
+                                       value="<%= pais.population %>" required min="0">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="area" class="form-label">Área (km²)</label>
+                                <input type="number" class="form-control" id="area" name="area" 
+                                       value="<%= pais.area %>" required min="0">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="gini" class="form-label">Índice Gini</label>
+                                <input type="number" class="form-control" id="gini" name="gini" 
+                                       value="<%= pais.gini %>" step="0.1" min="0" max="100">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="borders" class="form-label">Fronteras (Códigos)</label>
+                                <input type="text" class="form-control" id="borders" name="borders" 
+                                       value="<%= pais.borders ? pais.borders.join(', ') : '' %>">
+                            </div>
+                        </div>
+                        
+                        <input type="hidden" name="creador" value="<%= pais.creador %>">
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="/api/partials/dashboard" class="btn btn-secondary me-md-2">Cancelar</a>
+                            <button type="submit" class="btn btn-info text-white">Actualizar Cambios</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

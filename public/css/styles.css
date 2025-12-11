@@ -1,0 +1,123 @@
+
+:root {
+    /* Paleta de Colores Lila/Morado */
+    --primary-purple: #6a1b9a; /* Morado intenso principal */
+    --secondary-purple: #9c27b0; /* Morado medio para botones */
+    --light-purple: #f3e5f5; /* Lila muy claro para fondos */
+    --accent-lila: #e1bee7; /* Lila para hovers y acentos */
+    --dark-text: #2c0e3a; /* Texto oscuro con tinte morado */
+    --gradient-purple: linear-gradient(135deg, var(--primary-purple), var(--secondary-purple));
+}
+
+body {
+    background-color: #f8f4f9; /* Fondo general con un tono lila muy sutil */
+    color: var(--dark-text);
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+/* --- Navbar Personalizado --- */
+.navbar-custom {
+    background: var(--gradient-purple) !important;
+    box-shadow: 0 4px 12px rgba(106, 27, 154, 0.3);
+}
+
+.navbar-custom .navbar-brand,
+.navbar-custom .nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    transition: all 0.3s ease;
+}
+
+.navbar-custom .nav-link:hover {
+    color: #fff !important;
+    transform: translateY(-2px); /* Pequeña elevación al pasar el mouse */
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.navbar-brand i {
+    margin-right: 8px;
+    font-size: 1.2rem;
+}
+
+/* --- Botones Dinámicos --- */
+.btn-dynamic {
+    border: none;
+    border-radius: 30px; /* Bordes más redondeados */
+    padding: 10px 24px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Botón Principal Morado */
+.btn-purple {
+    background: var(--gradient-purple);
+    color: white;
+}
+
+.btn-purple:hover {
+    background: linear-gradient(135deg, #8e24aa, #ba68c8);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 14px rgba(106, 27, 154, 0.4);
+    color: white;
+}
+
+.btn-purple:active {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 5px rgba(106, 27, 154, 0.3);
+}
+
+/* Botón Secundario (Outline) */
+.btn-outline-purple {
+    border: 2px solid var(--primary-purple);
+    color: var(--primary-purple);
+    background: transparent;
+}
+
+.btn-outline-purple:hover {
+    background: var(--primary-purple);
+    color: white;
+    box-shadow: 0 4px 10px rgba(106, 27, 154, 0.2);
+}
+
+/* --- Tablas y Dashboard --- */
+.table-custom-header thead tr th {
+    background-color: var(--primary-purple) !important;
+    color: white;
+    border: none;
+}
+
+.table-hover tbody tr:hover {
+    background-color: var(--light-purple); /* Color lila suave al pasar el cursor sobre una fila */
+    transition: background-color 0.2s ease-in-out;
+}
+
+.card-header-purple {
+    background: var(--gradient-purple);
+    color: white;
+    border-bottom: none;
+}
+
+.shadow-purple {
+    box-shadow: 0 0.5rem 1rem rgba(156, 39, 176, 0.15) !important;
+}
+
+/* --- Inputs y Formularios --- */
+.form-control:focus {
+    border-color: var(--secondary-purple);
+    box-shadow: 0 0 0 0.25rem rgba(156, 39, 176, 0.25);
+}
+
+/* --- Badges Personalizados --- */
+.badge-purple-soft {
+    background-color: var(--light-purple);
+    color: var(--primary-purple);
+    border: 1px solid var(--accent-lila);
+}
+
+/* --- Footer --- */
+.footer-custom {
+    background: linear-gradient(to top, #2c0e3a, var(--primary-purple));
+}

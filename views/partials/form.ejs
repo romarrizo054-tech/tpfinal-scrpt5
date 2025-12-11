@@ -1,0 +1,148 @@
+
+<%- include('./head.ejs') %>
+<%- include('./navbar.ejs') %>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+        <div class="card border-0 shadow-purple rounded-4 overflow-hidden">
+            <div class="card-header card-header-purple py-3 d-flex align-items-center">
+                <h4 class="mb-0 fw-bold me-auto"><i class="bi bi-clipboard2-data-fill me-2 opacity-75"></i><%= titulo %></h4>
+                <a href="/" class="btn btn-sm btn-outline-light rounded-pill px-3"><i class="bi bi-arrow-left me-1"></i> Volver</a>
+            </div>
+            <div class="card-body p-4 p-md-5 bg-white">
+                
+                <% if (errores && errores.length > 0) { %>
+                    <div class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm border-0 mb-4" role="alert">
+                        <div class="d-flex align-items-center fw-bold mb-2">
+                            <i class="bi bi-exclamation-triangle-fill fs-4 me-2"></i> Por favor, corrige los siguientes errores:
+                        </div>
+                        <ul class="mb-0 ps-3">
+                            <% errores.forEach(function(error) { %>
+                                <li><%= error.msg %></li>
+                            <% }) %>
+                        </ul>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                <% } %>
+
+                <form action="<%= accion %>" method="POST" class="needs-validation">
+                    
+                    <div class="row g-4">
+                        <!-- Campo: Nombre Oficial -->
+                        <div class="col-12">
+                            <label for="nameOfficial" class="form-label fw-semibold text-dark-text">Nombre Oficial <span class="text-danger">*</span></label>
+                            <div class="input-group has-validation">
+                                <span class="input-group-text bg-light-purple border-end-0 text-primary-purple"><i class="bi bi-flag-fill"></i></span>
+                                <input type="text" 
+                                       class="form-control ps-2 border-start-0 <%= errores.find(e => e.path === 'name.official') ? 'is-invalid' : '' %>" 
+                                       id="nameOfficial" 
+                                       name="name[official]" 
+                                       value="<%= pais.name ? pais.name.official : (pais.name && pais.name.official) || '' %>" 
+                                       placeholder="Ej: República Argentina"
+                                       required>
+                                <% const errName = errores.find(e => e.path === 'name.official'); %>
+                                <% if(errName) { %> <div class="invalid-feedback"><%= errName.msg %></div> <% } %>
+                            </div>
+                        </div>
+
+                        <!-- Campo: Capital -->
+                        <div class="col-md-6">
+                            <label for="capital" class="form-label fw-semibold text-dark-text">Capital</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light-purple border-end-0 text-primary-purple"><i class="bi bi-buildings-fill"></i></span>
+                                <input type="text" 
+                                       class="form-control ps-2 border-start-0 <%= errores.find(e => e.path === 'capital') ? 'is-invalid' : '' %>" 
+                                       id="capital" 
+                                       name="capital" 
+                                       value="<%= pais.capital %>"
+                                       placeholder="Ej: Buenos Aires">
+                            </div>
+                            <div class="form-text small ms-1 text-muted"><i class="bi bi-info-circle me-1"></i>Ingresa la capital principal.</div>
+                             <% const errCap = errores.find(e => e.path === 'capital'); %>
+                             <% if(errCap) { %> <div class="text-danger small mt-1"><%= errCap.msg %></div> <% } %>
+                        </div>
+
+                         <!-- Campo: Gini -->
+                        <div class="col-md-6">
+                            <label for="gini" class="form-label fw-semibold text-dark-text">Índice Gini (0-100)</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light-purple border-end-0 text-primary-purple"><i class="bi bi-graph-up-arrow"></i></span>
+                                <input type="number" 
+                                       class="form-control ps-2 border-start-0 <%= errores.find(e => e.path === 'gini') ? 'is-invalid' : '' %>" 
+                                       id="gini" 
+                                       name="gini" 
+                                       value="<%= pais.gini %>"
+                                       min="0" max="100" step="0.1"
+                                       placeholder="Ej: 42.5">
+                            </div>
+                            <div class="form-text small ms-1 text-muted"><i class="bi bi-info-circle me-1"></i>Opcional. Valor decimal entre 0 y 100.</div>
+                            <% const errGini = errores.find(e => e.path === 'gini'); %>
+                            <% if(errGini) { %> <div class="text-danger small mt-1"><%= errGini.msg %></div> <% } %>
+                        </div>
+
+                        <!-- Campo: Población -->
+                        <div class="col-md-6">
+                            <label for="population" class="form-label fw-semibold text-dark-text">Población <span class="text-danger">*</span></label>
+                            <div class="input-group has-validation">
+                                <span class="input-group-text bg-light-purple border-end-0 text-primary-purple"><i class="bi bi-people-fill"></i></span>
+                                <input type="number" 
+                                       class="form-control ps-2 border-start-0 <%= errores.find(e => e.path === 'population') ? 'is-invalid' : '' %>" 
+                                       id="population" 
+                                       name="population" 
+                                       value="<%= pais.population %>"
+                                       min="1"
+                                       placeholder="Ej: 45000000">
+                                <% const errPop = errores.find(e => e.path === 'population'); %>
+                                <% if(errPop) { %> <div class="invalid-feedback"><%= errPop.msg %></div> <% } %>
+                            </div>
+                        </div>
+
+                        <!-- Campo: Área -->
+                        <div class="col-md-6">
+                            <label for="area" class="form-label fw-semibold text-dark-text">Área (km²) <span class="text-danger">*</span></label>
+                            <div class="input-group has-validation">
+                                <span class="input-group-text bg-light-purple border-end-0 text-primary-purple"><i class="bi bi-map-fill"></i></span>
+                                <input type="number" 
+                                       class="form-control ps-2 border-start-0 <%= errores.find(e => e.path === 'area') ? 'is-invalid' : '' %>" 
+                                       id="area" 
+                                       name="area" 
+                                       value="<%= pais.area %>"
+                                       min="0.1" step="0.1"
+                                       placeholder="Ej: 2780400">
+                                <% const errArea = errores.find(e => e.path === 'area'); %>
+                                <% if(errArea) { %> <div class="invalid-feedback"><%= errArea.msg %></div> <% } %>
+                            </div>
+                        </div>
+
+                        <!-- Campo: Fronteras -->
+                        <div class="col-12">
+                            <label for="borders" class="form-label fw-semibold text-dark-text">Fronteras (Códigos ISO)</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light-purple border-end-0 text-primary-purple"><i class="bi bi-share-fill"></i></span>
+                                <input type="text" 
+                                       class="form-control ps-2 border-start-0 <%= errores.find(e => e.path === 'borders') ? 'is-invalid' : '' %>" 
+                                       id="borders" 
+                                       name="borders" 
+                                       value="<%= pais.borders %>"
+                                       placeholder="Ej: ARG, BRA, CHL (Separados por coma)"
+                                       onkeyup="this.value = this.value.toUpperCase();">
+                            </div>
+                            <div class="form-text small ms-1 text-muted"><i class="bi bi-info-circle me-1"></i>Opcional. Solo códigos de 3 letras mayúsculas.</div>
+                            <% const errBorders = errores.find(e => e.path === 'borders'); %>
+                            <% if(errBorders) { %> <div class="text-danger small mt-1"><%= errBorders.msg %></div> <% } %>
+                        </div>
+
+                        <div class="col-12 mt-5 d-flex gap-3 justify-content-end">
+                            <a href="/" class="btn btn-outline-secondary btn-dynamic rounded-pill px-4 fw-bold">Cancelar</a>
+                            <button type="submit" class="btn btn-dynamic btn-purple rounded-pill px-5 py-3 fs-5 d-flex align-items-center shadow-lg">
+                                <i class="bi bi-check2-circle fs-4 me-2"></i> Guardar País
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('./footer.ejs') %>
